@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>medoDev — ألعاب وتطبيقات</title>
+<meta name="description" content="ألعاب وتطبيقات أندرويد من صنع م. عبدالحميد الاسناوي — تحميل مباشر ولعب في المتصفح.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1020'/><text x='32' y='43' font-size='28' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2338bdf8'>mD</text></svg>">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#141a2e; --panel2:#1b2340;
+    --text:#eaf0ff; --muted:#9aa8c7;
+    --cyan:#38bdf8; --violet:#a78bfa; --gold:#fbbf24; --green:#34d399;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(800px 500px at 10% 0%, rgba(167,139,250,.16), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(10px);
+    background:rgba(11,16,32,.72);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:#08111f;font-size:15px;font-weight:900;
+  }
+  nav.links{display:flex;gap:18px;font-size:15px;color:var(--muted)}
+  nav.links a:hover{color:var(--text)}
+
+  .hero{padding:64px 0 24px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 14px;line-height:1.35}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);max-width:640px;margin:0 auto 26px;font-size:17px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:#08111f;
+    border:0;transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.18)}
+  .btn.small{padding:9px 16px;font-size:14px;border-radius:10px}
+
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .sec-head h2{font-size:26px;margin:0}
+  .sec-head span{color:var(--muted);font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-3px)}
+  .thumb{aspect-ratio:16/9;background:#0e1424;display:block;position:relative;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;
+    background:radial-gradient(circle at 50% 40%, rgba(56,189,248,.25), transparent 65%)}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{margin:0;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .tag{font-size:12px;color:#cfe3ff;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);
+    padding:3px 10px;border-radius:999px}
+  .tag.gold{color:#ffe6a8;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+  .channel{
+    margin:18px 0 0;padding:28px;border-radius:20px;text-align:center;
+    background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(167,139,250,.14));
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .channel h2{margin:0 0 8px;font-size:24px}
+  .channel p{color:var(--muted);margin:0 0 18px}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+  footer a{color:#cfe3ff}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="mark">mD</span> medoDev</div>
+    <nav class="links">
+      <a href="#games">الألعاب</a>
+      <a href="#apps">التطبيقات</a>
+      <a href="videos.html">القناة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>ألعاب وتطبيقات <span class="grad">من صنع م. عبدالحميد الاسناوي</span></h1>
+    <p>كل حاجة هنا مجانية وشغالة على أندرويد. نزّل اللعبة أو التطبيق على طول، أو العب من المتصفح من غير تحميل.</p>
+    <div class="cta">
+      <a class="btn" href="#games">شوف الألعاب</a>
+      <a class="btn ghost" href="videos.html">فيديوهات القناة</a>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="sec-head">
+      <h2>الألعاب</h2>
+      <span>3 ألعاب</span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="thumb" href="https://yaso2d.surge.sh/" target="_blank" rel="noopener">
+          <img src="assets/yaso2d.png" alt="ياسو والنجمة الصغيرة — شاشة البداية">
+        </a>
+        <div class="body">
+          <h3>ياسو والنجمة الصغيرة</h3>
+          <p>50 مستوى في 5 عوالم و5 زعماء، مع ياسو ولمعة وفلّة وبوبو والجدة نجاة. تقدر تلعبها على طول في المتصفح.</p>
+          <div class="tags"><span class="tag">2D</span><span class="tag">أطفال</span><span class="tag gold">مجانية</span></div>
+          <div class="actions">
+            <a class="btn small" href="https://yaso2d.surge.sh/" target="_blank" rel="noopener">العب في المتصفح</a>
+            <a class="btn small ghost" href="https://yaso2d.surge.sh/YasoGame-2D.apk">تحميل APK (28 ميجا)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://yaso3d.surge.sh/Yaso3D-v7a.apk">
+          <img src="assets/v-MFRBK3pcVzg.jpg" alt="ياسو والنجوم 3D">
+        </a>
+        <div class="body">
+          <h3>ياسو والنجوم 3D</h3>
+          <p>نسخة ثلاثية الأبعاد من نفس الحكاية. مخصصة لموبايلات أندرويد 32 بت و64 بت.</p>
+          <div class="tags"><span class="tag">3D</span><span class="tag">أطفال</span><span class="tag gold">مجانية</span></div>
+          <div class="actions">
+            <a class="btn small" href="https://yaso3d.surge.sh/Yaso3D-v7a.apk">تحميل APK (41 ميجا)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="downloads/Alien-Adventures-1.0.4.apk">
+          <span class="emoji"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><path d="M32 12c-11 0-18 9-18 20 0 6 2 11 5 15l-3 7 9-3c2 1 4 1 7 1s5 0 7-1l9 3-3-7c3-4 5-9 5-15 0-11-7-20-18-20z" fill="#7cf5b1"/><ellipse cx="24" cy="30" rx="4" ry="6" fill="#0b1020"/><ellipse cx="40" cy="30" rx="4" ry="6" fill="#0b1020"/><path d="M26 44c4 3 8 3 12 0" stroke="#0b1020" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+        </a>
+        <div class="body">
+          <h3>مغامرات الألين</h3>
+          <p>لعبة قفز وجري كرتونية: 60 مستوى في 5 عوالم، متجر نجوم، ومراحل بتصعب شوية بشوية.</p>
+          <div class="tags"><span class="tag">منصات</span><span class="tag">60 مستوى</span><span class="tag gold">مجانية</span></div>
+          <div class="actions">
+            <a class="btn small" href="downloads/Alien-Adventures-1.0.4.apk">تحميل APK (1.1 ميجا)</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="sec-head">
+      <h2>التطبيقات</h2>
+      <span>أندرويد</span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="thumb" href="downloads/AppLock-1.0.0-esnawy-v7.apk">
+          <span class="emoji"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect x="14" y="28" width="36" height="28" rx="8" fill="#fbbf24"/><path d="M22 28v-6a10 10 0 0120 0v6" stroke="#fbbf24" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="4" fill="#0b1020"/><rect x="30" y="42" width="4" height="8" rx="2" fill="#0b1020"/></svg></span>
+        </a>
+        <div class="body">
+          <h3>قفل الاسناوي</h3>
+          <p>قفل تطبيقات بشاشة زجاجية و12 ثيم. بيشتغل من خدمة إمكانية الوصول عشان يفضل شغال في الخلفية بعد ما تقفل الموبايل وتفتحه.</p>
+          <div class="tags"><span class="tag">حماية</span><span class="tag">12 ثيم</span><span class="tag gold">مجاني</span></div>
+          <div class="actions">
+            <a class="btn small" href="downloads/AppLock-1.0.0-esnawy-v7.apk">تحميل APK (284 كيلو)</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">لو الأندرويد رفض التثبيت: اسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» للمتصفح أو تطبيق الملفات، وبعدين افتح الـAPK تاني.</p>
+  </section>
+
+  <section>
+    <div class="channel">
+      <h2>قناة اطفالنا الحلوين</h2>
+      <p>حلقات ياسو والنجمة الصغيرة كل يوم — قصص أطفال بالعربي وبالإنجليزي.</p>
+      <div class="cta">
+        <a class="btn" href="videos.html">كل الحلقات</a>
+        <a class="btn ghost" href="https://www.youtube.com/channel/UC_8yk4uZfJO4TK2gtEMvTCw" target="_blank" rel="noopener">القناة على يوتيوب</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    medoDev — م. عبدالحميد الاسناوي © 2026<br>
+    <a href="videos.html">فيديوهات القناة</a>
+  </div>
+</footer>
+
+</body>
+</html>
